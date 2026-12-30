@@ -1,0 +1,1078 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage[top=24mm,bottom=25mm,left=27mm,right=27mm,headheight=15pt,footskip=12mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{163451}
+\definecolor{teal}{HTML}{00655D}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Polynomial gains and counts of factorial subsums at odd primes},
+ pdfauthor={Juan Camilo Osorio-Oviedo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Factorial subsums at odd primes}}
+\fancyhead[R]{\small\color{ink}J.\,C. Osorio-Oviedo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\vp}{v_p}
+\newcommand{\vmax}{\operatorname{max}}
+\newcommand{\limi}{\longrightarrow}
+\newcommand{\calA}{\mathcal A}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\textsc{Research article \enspace / \enspace Number theory}}\par
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}Polynomial gains and counts of factorial\\[3pt]
+subsums at odd primes\par}
+\vspace{10pt}
+{\large Juan Camilo Osorio-Oviedo\par}
+\vspace{3pt}
+{\small 30 December 2026 \quad$\cdot$\quad AI assistance disclosed at the end\par}
+\end{center}
+
+\begin{abstract}
+Fix an odd prime $p$. Among any $Y$ consecutive positive integers, the
+proportion of starting indices $a$ for which distinct factorials beginning
+with $a!$ can gain $\lfloor Y^\eta\rfloor$ powers of $p$ tends to the
+positive Haar mass of the $p$-adic cancellation set, for some $\eta>0$.
+This includes $p=3$. At that depth we determine the exponential rate
+of the number of witnesses, counting only terms that affect the congruence.
+The normalized count has a limiting law. The main estimate gives
+exponential decay of the largest density increment for a random
+starting parameter, with exponentially small exceptional probability.
+Its proof uses values and first derivatives of short binary sums and
+a discretized $p$-adic projection theorem. For each fixed starting integer
+we also obtain full Hausdorff dimension of the closure of its subsums.
+Existence of a fixed integer with unbounded gain remains open.
+\end{abstract}
+
+\sect{The distribution of gains}
+
+Write $P_0(X)=1$ and $P_i(X)=\prod_{j=1}^i(X+j)$. For a positive integer
+$a$ the gain $G_p(a)$ is the supremum of
+\[
+   \vp\left(\sum_{n\in A} n!\right)-\vp(a!)
+\]
+over finite sets $A$ of positive integers with $\min A=a$.
+Erd\H{o}s and Graham \cite[pp.~79--80]{EG} asked whether such valuations
+are bounded at fixed $a,p$, and whether an infinite sequence can have
+partial sums tending to zero $p$-adically. These questions appear in
+the current listing \cite{FC} together with the problem of describing
+the extremal function.
+
+Give $\Zp$ probability Haar measure $\mu$. Use independent fair bits
+$\epsilon_i$ for $i\ge1$ and define
+\[
+ \F(X)=1+\sum_{i\ge1}\epsilon_i P_i(X),\qquad
+ \K_p=\{x\in\Zp:\F(x)=0\ \text{for some word}\},\qquad
+ \beta_p=\mu(\K_p).
+\]
+Convergence is uniform because $v_p(P_i(x))\ge v_p(i!)$. Write
+\[
+ Z_k(x)=p^k\PP\big(\F(x)=0\bmod p^k\big), \qquad
+ K_k=\{x:Z_k(x)>0\}.
+\]
+Each $K_k$ is a union of residue classes modulo $p^k$. Compactness of
+the space of words gives $K_k\downarrow\K_p$. For integers $a$,
+$G_p(a)\ge k$ exactly when $a\in K_k$.
+
+For $k\ge1$ put $N(a,k)=\min\{i\ge1:\vp(P_i(a))\ge k\}$. Count
+witnesses only in the window of factorials $a!,\dots,(a+N(a,k)-1)!$.
+Every subsequent factorial vanishes after normalization modulo $p^k$.
+The number $W_k(a)$ of successful subsets in this window containing $a!$
+satisfies
+\begin{equation}\label{count}
+ W_k(a)=2^{N(a,k)-1}p^{-k}Z_k(a).
+\end{equation}
+Different subsets give different integer sums since each positive-index
+factorial from $2!$ on exceeds the sum of all earlier positive-index ones.
+
+\begin{theorem}\label{main}
+For every fixed odd prime $p$ there is $\eta_p>0$ with the following
+property. Let $0<\eta<\eta_p$, put $k=\lfloor Y^\eta\rfloor$ and take
+$a$ uniformly in any interval $I$ of $Y$ consecutive positive integers.
+As $Y\to\infty$, uniformly in $I$,
+\begin{align}
+ \PP(G_p(a)\ge k)&\longrightarrow\beta_p>0,\label{m1}\\
+ \PP\left(W_k(a)>0,\ 
+    \left|k^{-1}\log_p W_k(a)-\sigma\right|>\varepsilon\right)
+       &\longrightarrow 0\quad(\varepsilon>0),
+       \qquad \sigma=(p-1)\log_p2-1. \label{m2}
+\end{align}
+The logarithm in \eqref{m2} is evaluated only for positive counts.
+The limit $Z_\infty(x)=\lim_l Z_l(x)$ exists and is finite for
+$\mu$-almost every $x$, and is positive almost everywhere on $\K_p$.
+The pair $(\1_{\{W_k(a)>0\}},Z_k(a))$ converges in distribution to
+$(\1_{\K_p}(x),Z_\infty(x))$ for Haar $x$.
+\end{theorem}
+
+In particular at $p=3$ the rate is $\log_3(4/3)$. The limit law
+concerns counts normalized by their elementary scale in \eqref{count}.
+It makes no assertion of convergence of their means. For finitely many
+distinct fixed odd primes, each with an admissible exponent, the joint
+limit is the product of these laws. This follows in Section~\ref{sampling}
+by approximation at fixed precision. The proof gives existence of $\eta_p$
+without a numerical lower bound.
+
+\begin{theorem}\label{dim}
+For each fixed positive integer $a$ and each odd prime $p$, the closure
+in $\Zp$ of the finite factorial subsums with least index $a$ has Hausdorff
+dimension one. The same is true after division by $a!$.
+\end{theorem}
+
+A countable set can miss a set of positive Haar measure. Nor does a
+closed set of dimension one have to contain zero.
+Neither theorem supplies a single positive integer in $\K_p$.
+
+\paragraph{Comparison with earlier work.}
+Branch \cite{B} obtained $\beta_p>0$ for all odd primes and gains
+exceeding the digit length by a quantity tending to infinity on a set
+of density $\beta_p$. Durfee \cite{Du} used joint value and derivative tests. The Davis--Codex study \cite{D} developed the averaged Fourier
+analysis of factorial tails. Wang's Project T \cite{W} gives written
+polynomial-range arguments for primes at least five, and a range
+$\lfloor1.3679\log_3Y\rfloor$ with a witness count at three. That edition
+explicitly leaves the polynomial range at three open. Its analyses of
+short blocks, adjusted derivatives and local densities are important
+precursors here. Our proof uses all binary words. We control the worst
+fiber of a joint value and derivative test, and use projections to
+convert a mean-square saving into a bound uniform in the target. We
+give the local passage to all the surviving mass in detail, following
+the approach of \cite{W}, and include a separate deduction of positivity.
+The projection input is Shen's Lemma~3.10 \cite{S}, based on
+O'Regan's Theorem~1.3 \cite{O}.
+
+\sect{Rows and their first derivatives}
+
+Throughout, $p$ is a fixed odd prime, $N=2^p$, $\nu=p/(p-1)$,
+and $\sigma=\nu^{-1}\log_p N-1$. Constants may depend on $p$.
+For $X\in p\Zp$ allow a fresh fair bit even at position zero. With
+independent rows $R_i$, each a uniform choice of
+$R=\sum_{u=0}^{p-1}\epsilon_uP_u$, put
+\[
+ T(X)=\sum_{i\ge0}P_{pi}(X)R_i(X+pi),\qquad
+ f_k(X,y)=p^k\PP(T(X)=y\bmod p^k),\qquad g_k=f_k-f_{k-1}
+\]
+for $k\ge1$, with $f_0=1$. These functions require only $X,y\bmod p^k$
+and at most $k$ rows. Unless stated otherwise the probability over $X$
+uses normalized Haar measure on $p\Zp$. Our main estimate is
+\begin{theorem}\label{shell}
+There exists $\delta=\delta(p)\in(0,1)$ such that for all sufficiently
+large $k$,
+\begin{equation}\label{A}
+ \PP_X\{\max_y|g_k(X,y)|>p^{-\delta k}\}\le p^{-\delta k}.
+\end{equation}
+\end{theorem}
+
+Let $S_u(X)$ denote the sum for a prefix $u$ of $j$ rows,
+$D_j=P_{pj}$ and $V_j=\vp(D_j(X))$. A row jump is
+$V_{j+1}-V_j=\vp(X+p(j+1))$ whenever the two valuations are finite.
+If $L=V_j<k$ and $h=k-L$, then for $F=f$ or $g$,
+\begin{equation}\label{cut}
+ F_k(X,y)=p^L N^{-j}
+ \sum_{u:\ S_u(X)=y\bmod p^L}
+ F_h\left(X+pj,\frac{y-S_u(X)}{D_j(X)}\right).
+\end{equation}
+Indeed the suffix is independent and its multiplier has valuation $L$.
+For $g$ subtract the two identities for $f$, using the identity at level
+$L$ even when $h=1$. The number of matching prefixes is exactly
+$N^jp^{-L}f_L(X,y)$.
+
+On the event
+\[
+ \max_{1\le i\le 10pk}\vp(X+i)\le b
+\]
+the valuation of any segment of $pj$ consecutive factors in this range
+is $\nu j+O_p(b+1+kp^{-b})$. Count the multiples of each $p^s$ up to
+$s=b$, with error at most one per power. The excluded probability is
+$O_p(kp^{-b})$. We shall use shorter caps on the same principle.
+
+\subsection*{A bound for every class of prefixes}
+
+Two $j$-row prefixes $u,w$ are equivalent at $X$ if
+\begin{equation}\label{jets}
+  \frac{Q(X)}{D_j(X)}\in\Zp,\qquad
+  \left(\frac{Q}{D_j}\right)'(X)\in\Zp,\qquad Q=S_u-S_w.
+\end{equation}
+Here $D_j(X)\ne0$. This tests the value and the derivative of a quotient,
+often called its first jet. Let $M_j(X)$ be the largest class size.
+
+\begin{lemma}\label{jet}
+There are constants $C$ and $M\ge1$ for which
+\[
+ M_j(X)\le CM^j,\qquad
+ \gamma:=\nu^{-1}\log_p(N/M)-1>0.
+\]
+\end{lemma}
+\begin{proof}
+The bound is multiplicative across cuts in the sense that
+$M_{i+j}(X)\le M_i(X)M_j(X+pi)$. Multiplying the quotient in
+\eqref{jets} by $D_j(X+pi)$ and subtracting the integral suffix
+difference shows that the first $i$ rows are equivalent. Once those
+rows are fixed, the remaining test is precisely the translated one.
+
+For one row, let $t=\vp(X+p)$. If \eqref{jets} holds, choose the
+constant $c=Q(X)/P_p(X)$. The polynomial $Q-cP_p$ vanishes at $X$
+and its derivative there is divisible by $p^t$. Taylor expansion at
+$X$ and evaluation at $-p$ give
+\begin{equation}\label{code}
+ Q(-p)=0\bmod p^{2t}.
+\end{equation}
+For $p\ge5$ we will show that the largest atom of $R(-p)\bmod p^2$ is
+strictly smaller than $p^{-\nu}$. Then we may take $M$ equal to $N$
+times that atom and $C=1$.
+
+\paragraph{The finite range $5\le p<4096$.}
+For each such prime the following calculation finds $r$ positions
+with distinct subset sums modulo $p^2$ and $2^{r(p-1)}>p^p$.
+Conditioning on all the other bits bounds each atom by $2^{-r}$.
+We give the complete computation in Python, with integer arithmetic.
+\begin{verbatim}
+from math import isqrt
+for p in range(5,4096):
+    if any(p % j == 0 for j in range(2,isqrt(p)+1)):
+        continue
+    A, w = {0}, 1
+    for i in range(min(13,p)):
+        if i:
+            w = w*(i-p) % (p*p)
+        B = {(s+w) % (p*p) for s in A}
+        if A.isdisjoint(B):
+            A.update(B)
+    assert len(A)**(p-1) > p**p
+\end{verbatim}
+It passes for all 562 primes. Disjointness is exactly the condition for
+adding a bit and doubling the size while retaining unique subset sums.
+
+\paragraph{Large primes.}
+Let $p\ge4096$, $q=p^2$, and let $m$ be the least even integer at
+least $0.70p^{2/3}$. Thus $0.70p^{2/3}\le m\le0.71p^{2/3}$. The weights
+at $-p$, read backwards and up to signs and a common unit, are
+$1/j!$ for $0\le j<p$. Take $m$ disjoint triples on positions
+$j=a-2,a-1,a$, where $a=m/2+2+3i$ for $0\le i<m$.
+Here $a\le 7m/2<p$.
+Multiplying by $a!$ gives $a(a-1),a,1$.
+
+Fourier inversion bounds the largest atom by the mean, over $t\bmod q$,
+of the product of the absolute cosines $|\cos(\pi tw/q)|$ over all
+weights $w$. Drop all but these triples. H\"older with $m$ equal
+exponents bounds the answer by the largest mean of the $m$th power
+of one triple product. Each triple permits its own unit change of
+frequency. Since $m$ is even, that mean equals
+\[
+ \PP\big(U+aV+a(a-1)W=0\bmod q\big),
+\]
+where $U,V,W$ are independent copies of $\operatorname{Bin}(m,1/2)-m/2$.
+If $|W|\le m/5$ the absolute value on the left is at most
+\[
+ \tfrac m2(1+7m/2)+\tfrac m5(7m/2)^2<p^2.
+\]
+Consequently the integer is zero. Reducing first modulo $a$ forces
+$U=0$ and then $|V|\le m/2<a-1$ forces $V=W=0$. By the central
+binomial coefficient bound and Hoeffding's inequality, the mean is at most
+\[
+ (2/(\pi m))^{3/2}+2\exp(-2m/25)<0.9/p<p^{-\nu}.
+\]
+For the middle inequality the first term times $p$ is below $0.87$,
+and $2p\exp(-0.056p^{2/3})$ is decreasing and below $0.01$ at $4096$.
+
+\paragraph{The prime three.}
+Use blocks of three rows beginning at $X\in9\Z_3$. Write $D=P_9$,
+$t=v_3(X+9)\ge2$ and $v_3(D(X))=2+t$. If $t=2$, then
+\eqref{jets} is equality of the following two residues of the word sum
+$S$, both modulo 81:
+\[
+ S(X),\qquad S'(X)-D'(X)(D(X)/81)^{-1}
+                  \frac{S(X)-(S(X)\bmod81)}{81}.
+\]
+Here remainders are canonical. Shifting $X$ by a multiple of $3^6$
+preserves these residues, since $9\mid D'(X)$ and the divided
+quantities change by multiples of $9$. Thus there are 54 parameter
+classes to check. If $t\ge3$, the Taylor argument for \eqref{code},
+now at $-9$ with $D=P_9$, shows that equivalent words agree in
+$S(-9)\bmod729$. They also agree in $S'(-9)\bmod9$, since $9\mid D'(X)$.
+For these necessary tests the counts of classes are as follows.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Test & Size 1 & Size 2 & Size 3\\
+\hline
+Each parameter with $t=2$ &224&120&16\\
+At $-9$ for $t\ge3$ &256&128&0\\
+\hline
+\end{tabular}
+\end{center}
+Each row accounts for $2^9=512$ masks. To reproduce it start with
+$(P,P')=(1,0)$ and the list $[(0,0)]$. At each position from 0 to 8
+append a copy of the current list translated by $(P,P')$, then replace
+the pair by $((X+i+1)P,P+(X+i+1)P')$. Group the final list by the
+displayed residues. Use $X=0,9,\dots,720$ excluding $27\mid X+9$,
+then $X=-9$ for the last test. The accompanying program
+\texttt{finite.py} also compares every pair directly.
+
+Thus each complete aligned block has class size at most three. At
+most two rows at either end need the trivial bound. Take $M=3^{1/3}$
+and $C=8^4$. Indeed $(8/3^{1/3})^3=512/3>3^{9/2}$.
+\end{proof}
+
+\sect{Averaging the squared increment}\label{energy}
+
+For a function of a residue $y$ let $\E_y$ use the uniform distribution.
+We first show that for some $c>0$ and all sufficiently large $k$,
+\begin{equation}\label{square}
+ \PP_X\{\D_k(X)>p^{-ck}\}\le p^{-ck},\qquad
+ \D_l(X)=\E_y|g_l(X,y)|^2 .
+\end{equation}
+Use $e_l(z)=\exp(2\pi i(z\bmod p^l)/p^l)$. The Fourier coefficients of
+$f_l$ are $\E e_l(tT(X))$, up to a choice of sign. Subtracting $f_{l-1}$
+removes exactly the frequencies divisible by $p$. By Parseval,
+\[
+ \D_l(X)=\sum_{t\bmod p^l,\ p\nmid t}
+               |\E e_l(tT(X))|^2.
+\]
+
+Fix $b=\lceil\varepsilon k\rceil$ with a small fixed $\varepsilon>0$.
+Partition the capped parameters of Section~2 into classes modulo $p^{b+1}$.
+All relevant jumps are fixed on each class. At a current parameter
+$X$ (possibly shifted by earlier rows), remove a block of $j=1$ row
+if $p\ge5$. For $p=3$ remove one row at a time until $X\in9\Z_3$, then
+use $j=3$ throughout. Let $L=V_j\le3b$, $l>10b+10$ and $a=l-L$.
+Denote by $B_j$ the bound $M$ for a single row at $p\ge5$, by $3$ that
+for a complete aligned block at three, and by $8$ that for an initial
+unaligned row. We claim
+\begin{equation}\label{ene}
+ \E_{\rm class}\D_l(X)
+ \le p^L B_j N^{-j}\E_{\rm class}\D_a(X+pj).
+\end{equation}
+
+To see this, average first over $X'=X+p^az$, with $z$ Haar on $\Zp$.
+Write $D=D_j$ and $U=D(X')/D(X)$. This is a polynomial in $z$ with
+constant term one and all other coefficients divisible by $p$, by
+factoring out each $X+i$. Replace the frequency by $t/U$. This
+permutes the primitive frequencies and the suffix factor in the
+squared transform is
+\[
+ \left|\E e_a\big(t(D(X)/p^L)T(X+pj)\big)\right|^2 .
+\]
+In particular it is independent of $z$ and of the lift of $t\bmod p^a$.
+
+Expand the squared prefix transform using two independent prefixes
+and let $Q$ be their difference. The sum over the $p^L$ frequency
+lifts vanishes unless $Q(X)=0\bmod p^L$, since $a\ge L$. In that case
+put $c_0=Q(X)/D(X)$. Taylor expansion of $Q-c_0D$ gives
+\[
+ \frac{Q(X')}{U}-Q(X)\equiv
+ p^a\frac zU\big(Q'(X)-c_0D'(X)\big)\pmod{p^l}.
+\]
+Indeed $2a\ge l$. The map $z\mapsto z/U$ permutes every residue ring.
+After clearing the two unit denominators its differences are $z-w$
+times a unit congruent to one modulo $p$. Averaging in $z$ now forces
+$Q'(X)-c_0D'(X)=0\bmod p^L$, exactly the other condition in \eqref{jets}.
+The remaining phase has modulus one. The chance that the independent
+prefixes pass both tests is at most $B_j/N^j$ by conditioning on the
+first. Bounding the surviving terms absolutely and summing the suffix
+factor gives at most $p^LB_jN^{-j}\D_a(X+pj)$. The translation used
+for averaging preserves each initial class since $a>b$, proving
+\eqref{ene}.
+
+Iterate until the remaining precision $l_0$ is at most $10b+10$ and
+use $\D_{l_0}\le p^{l_0}$. There are at most $k$ rows used, and their
+number $n$ satisfies $n=k/\nu+O_p(b+1)$ by the valuation count.
+There are at most two initial unaligned rows. Thus each capped class
+has mean at most
+\[
+ O_p(1)\,p^k(M/N)^n=p^{-\gamma k+O_p(b+1)}.
+\]
+Take $\varepsilon$ sufficiently small, apply Markov's inequality and
+add back the excluded cap probability. This proves \eqref{square}.
+
+\sect{Exceptional targets and projections}\label{projections}
+
+We call an upper bound at level $k$ \emph{typical} if for some
+$\tau>0$ it holds for all sufficiently large $k$ with exceptional
+probability at most $p^{-\tau k}$ over $X$. The exponent may depend
+on fixed tolerances. Define
+\[
+ \lambda=\inf\{d:\max_y f_k(X,y)\le p^{dk}\ \text{typically}\}.
+\]
+We have $0\le\lambda\le1$ since $\E_y f_k=1$.
+We will first consider $F=f$ and exclude $\lambda>0$. Then we take
+$F=g$ with $\lambda=0$. In either case put
+\begin{align*}
+ E_k(\xi,X)&=\{y\bmod p^k: |F_k(X,y)|\ge p^{(\lambda-\xi)k}\},\\
+ t&=\lim_{\xi\downarrow0}
+   \inf\{d\in[0,1]: |E_k(\xi,X)|\le p^{dk}\ \text{typically}\}.
+\end{align*}
+Monotonicity gives the limit. In the first case assume $\lambda>0$,
+so that $t\le1-\lambda<1$ by the mean. In the second case assume
+$t>0$. Here $t<1$ by \eqref{square}, since for fixed small $\xi$
+the fraction above threshold is typically at most $p^{-(c-2\xi)k}$.
+
+\subsection*{Selection of comparable scales}
+
+In either case there are levels $k\to\infty$, tolerances
+$\xi_k\downarrow0$ and events of probability at least $p^{-o(k)}$
+on which
+\begin{equation}\label{many}
+    |E_k(\xi_k,X)|\ge p^{tk-o(k)}.
+\end{equation}
+If $t>0$ use $\xi=1/n$ and the failure of typicality at exponent
+$t-1/n$ for each large $n$. There are arbitrarily large levels with
+failure probability above $p^{-k/n}$, for example. If $t=0$ in
+the first case use failure of the typical upper bound for $f_k$
+at exponent $\lambda-1/n$.
+
+On a retained event of probability at least $p^{-o(k)}$ we can assume
+uniformly for $X'=X+pi$, $0\le i\le4k$, $0\le l\le k$ that
+\begin{align}
+ \max_y f_l(X',y)&\le p^{\lambda l+o(k)},\label{typ1}\\
+ \#\{y\bmod p^l: |F_l(X',y)|\ge p^{\lambda l-o(k)}\}
+       &\le p^{tl+o(k)} \qquad(l\ge1).\label{typ2}
+\end{align}
+In \eqref{typ2} \emph{any} uniform sublinear loss in the threshold is
+allowed, with an error on the right that can depend on that loss.
+We may also assume the cap of Section~2 with
+$\sqrt{k}\le b=o(k)$.
+
+For clarity, at stage $n$ impose \eqref{typ1} with exponent
+$(\lambda+1/n)l$ and the bound $p^{(t+1/n)l}$ on target counts
+with some sufficiently small fixed threshold loss $\zeta_n l$.
+Use all $l\ge k/n$ and all the stated shifts. For each fixed $n$
+the total exceptional probability, including failure of the cap
+$\lceil k/n\rceil$, is exponentially small in $k$, by translation
+invariance and a union bound. Thus along \eqref{many} we can impose
+the first $n$ stages, with $n$ tending to infinity sufficiently slowly.
+Use the last cap, taking $n\le\sqrt k$. At lengths comparable with
+$k$, any sublinear loss is eventually smaller than $\zeta_n l$
+for each fixed $n$. For $l=o(k)$ trivial bounds suffice. This proves
+the uniform assertions. In particular $\max|g_l|\le 2p^{\lambda l+o(k)}$.
+Here and below additive constants in exponents can be included in
+$o(k)$.
+
+\subsection*{A common residue cylinder}
+
+At a retained parameter choose the least $j$ such that
+$L=V_j\ge k/2+2b$ and write $h=k-L$. Then
+\[
+ L,h=k/2+o(k),\qquad L-b\ge h,\qquad
+ p^LN^{-j}=p^{-\sigma L+o(k)}.
+\]
+The choice, including $L$, is constant modulo $p^L$ since each
+individual valuation up to this cut is at most $b<L$. These cylinders
+are disjoint or equal, so one has relative retained mass at least
+$p^{-o(k)}$. Take a retained representative $X_0$ there. At least
+$p^{h-o(k)}$ of its lifts modulo $p^k$ contain retained parameters.
+Write
+\[
+ X=X_0+p^L T_0,\qquad y=y_0+p^L Z_0,\qquad
+ T_0,Z_0\bmod p^h,\quad 0\le y_0<p^L .
+\]
+For prefixes matching $y_0$ at $X_0$ the suffix target of \eqref{cut}
+is, modulo $p^h$,
+\begin{equation}\label{lin}
+ d_0^{-1}(Z_0-S'_u(X_0)T_0+b_u),\qquad
+ d_0=D_j(X_0)/p^L,\qquad b_u=(y_0-S_u(X_0))/p^L .
+\end{equation}
+Indeed the normalized multiplier changes by a multiple of $p^{L-b}$
+by its product formula, and the numerator is linear to the required
+precision. The suffix parameter is fixed modulo $p^h$.
+
+For $F=f$, each target of \eqref{many} satisfies
+$f_L(X_0,y_0)\ge p^{\lambda L-o(k)}$, by \eqref{cut} and \eqref{typ1}
+at the suffix. Thus at most $p^{tL+o(k)}$ lower targets $y_0$ occur.
+For $F=g$ allow all $p^L$ possibilities. Counting the pairs of lifts
+and targets in \eqref{many} and pigeonholing $y_0$ gives a fixed
+$y_0$ and a set $P$ of pairs $(Z_0,T_0)$ with
+\begin{equation}\label{Psize}
+ |P|\ge
+ \begin{cases}
+ p^{(1+t)h-o(k)} & (F=f),\\
+ p^{2th-o(k)} & (F=g).
+ \end{cases}
+\end{equation}
+There are at most $p^{(\sigma+\lambda)L+o(k)}$ matching prefixes
+by \eqref{typ1}. For every point of $P$, at least
+$p^{(\sigma+\lambda)L-o(k)}$ of them send it by \eqref{lin} to a
+common set $A$ of suffix targets on which
+$|F_h(X_0+pj,\cdot)|\ge p^{\lambda h-o(k)}$. To see this, take the
+threshold loss larger than the sum of the losses in the parent lower
+bound and the prefix upper bound by a quantity tending to infinity.
+The other terms in \eqref{cut} then contribute less than half the
+required absolute value. Bound each remaining term by \eqref{typ1}
+or twice that bound. We have $|A|\le p^{th+o(k)}$ by \eqref{typ2}.
+Call a prefix \emph{successful} at a point if it sends it to $A$.
+
+\subsection*{Slope counts and a first pair of projections}
+
+For any $0\le a\le h$ and any prescribed slope class modulo $p^a$,
+the number of matching prefixes with $S'_u(X_0)$ in that class is
+at most
+\begin{equation}\label{slope}
+ p^{(\sigma+\lambda)L-(\gamma+\lambda)a+o(k)}.
+\end{equation}
+In fact take the largest $i\le j$ with
+$V_i\le\min(a,L-b)$, so $V_i=a+O(b+1)$. For the difference $Q$
+of two such matching prefixes,
+$\vp(Q)\ge L$ and $\vp(Q')\ge a$ at $X_0$. Also
+$\vp(D_i'/D_i)\ge-b$, by logarithmic differentiation. Thus $Q/D_i$
+has integral value and derivative there. Removing the integral
+difference of the two suffixes after row $i$ shows that the initial
+$i$-row words lie in one class of \eqref{jets}. By Lemma~\ref{jet}
+there are at most $CM^i$ choices for them. For each, \eqref{typ1}
+bounds the number of continuations by
+\[
+ N^{j-i}p^{-(L-V_i)}p^{\lambda(L-V_i)+o(k)}
+\]
+at the translated parameter $X_0+pi$, since the remaining multiplier
+has valuation $L-V_i$. Using $i=V_i/\nu+o(k)$ gives \eqref{slope}.
+
+For every point of $P$, all but a vanishing fraction of ordered pairs
+of its successful prefixes have slopes differing with valuation $o(k)$.
+Indeed apply \eqref{slope} at a growing sublinear $a$ with
+$(\gamma+\lambda)a$ larger than the combined errors by a quantity
+tending to infinity. Averaging over the at most
+$p^{2(\sigma+\lambda)L+o(k)}$ pairs of matching prefixes gives one
+such pair successful on a subset $P'\subset P$ of size at least
+$p^{-o(k)}|P|$. On the entire plane modulo $p^h$ the pair of forms
+in \eqref{lin} has fibers of size $p^{o(k)}$. Subtract the two
+equations to solve for $T_0$ up to that multiplicity, then solve
+for $Z_0$. In particular
+\[
+   |P|\le p^{o(k)}|A|^2\le p^{2th+o(k)}.
+\]
+For $F=f$ this contradicts \eqref{Psize} since $t<1$. We have proved
+$\lambda=0$. Repeating the preceding argument for $F=g$ under the
+assumption $t>0$ gives $|P'|=p^{2th+o(k)}$.
+
+\subsection*{A family of directions}
+
+First, for every $0\le a\le h$, each class modulo $p^a$ contains at
+most $p^{t(h-a)+o(k)}$ elements of $A$. Cut the $h$-level suffix at
+the last row boundary of valuation $v\le a$ with $v<h$, allowing the
+empty cut. The difference $a-v$ is $O(b+1)$. For the prescribed
+residue modulo $p^v$ the matching prefixes in this cut have total
+weight $f_v\le p^{o(k)}$ by \eqref{typ1}. Each target of $A$ in the
+class needs weight at least $p^{-o(k)}$ of prefixes sending it to
+shorter targets with $|g_{h-v}|\ge p^{-o(k)}$. This follows as before
+from \eqref{cut} by enlarging the sublinear loss, using
+$\max|g_{h-v}|\le p^{o(k)}$. For each prefix the quotient map from
+the prescribed class modulo $p^v$ to targets modulo $p^{h-v}$ is
+bijective. By \eqref{typ2} at the new shift, it can send at most
+$p^{t(h-v)+o(k)}$ elements to that shorter exceptional set.
+Summing with the prefix weights proves the claim. The two fixed
+projections sending $P'$ into $A$ now imply that for each planar
+residue class $B$ modulo $p^a$,
+\begin{equation}\label{planar}
+  |P'\cap B|\le p^{2t(h-a)+o(k)}=|P'|p^{-2ta+o(k)}.
+\end{equation}
+Indeed each projected class is contained in one residue class and
+the pair has fibers of size $p^{o(k)}$.
+
+Each point of $P'$ still has at least $p^{\sigma h-o(k)}$ successful
+prefixes among at most $p^{\sigma h+o(k)}$. Discard prefixes successful
+on fewer than half the average number of points. There remain at least
+$p^{\sigma h-o(k)}$ prefixes, each successful on at least
+$p^{-o(k)}|P'|$ points. Group these by direction
+$\theta=-S'_u(X_0)\bmod p^h$. Multiplicities can be exponential.
+Sort the groups into ranges $[2^i,2^{i+1})$ of multiplicity. Since
+there are $O_p(k)$ ranges, one retains $p^{\sigma h-o(k)}$ prefixes
+in a single range. Take one representative per direction in this range,
+writing $E$ for the set of directions. By \eqref{slope} and comparability
+of the multiplicities, for every class $B$ modulo $p^a$,
+\begin{equation}\label{dirs}
+          |E\cap B|\le |E|p^{-\gamma a+o(k)} .
+\end{equation}
+
+We recall the form of the $p$-adic projection theorem that we need
+\cite[Definition~1.5 and Lemma~3.10]{S}. For fixed
+$s\in(0,1)$ and $d\in(0,2)$ there are $\varepsilon_B,\eta_B>0$ such
+that the following holds at all sufficiently large $h$. Suppose
+a nonempty planar set $P_*$ and a nonempty direction set $E_*$ modulo
+$p^h$ have fractions in every class modulo $p^a$, $0\le a\le h$,
+bounded by $p^{\varepsilon_B h-da}$ and $p^{\varepsilon_B h-sa}$
+respectively, and $|P_*|\ge p^{(d-\varepsilon_B)h}$.
+Some $\theta\in E_*$ then satisfies
+\[
+  |\{Z+\theta T:(Z,T)\in Q\}|\ge p^{(d/2+\eta_B)h}
+      \quad\text{for every }Q\subset P_*,\quad
+                 |Q|\ge p^{-\varepsilon_B h}|P_*|.
+\]
+Here all image sizes count residues modulo $p^h$.
+
+Take $P_*=P'$, $E_*=E$, $s=\min(1/2,\gamma)$ and $d=2t$. The hypotheses
+follow from \eqref{planar}, \eqref{dirs}, $0<t<1$ and $k/h\to2$.
+For the resulting direction take $Q$ to be the points where its
+representative $u$ succeeds. This subset is large enough, but its
+image lies in $d_0A-b_u$ by \eqref{lin} and has size at most
+$p^{th+o(k)}$. This contradiction proves $t=0$ for $g$.
+
+\subsection*{From sparse exceptional targets to the maximum}
+
+Choose a fixed $c_1>0$ so small that $2c_1\log_p N<1/8$ and
+$\nu c_1<1/16$. Set $j=\lfloor c_1k\rfloor$ and impose the cap with
+$b=\lceil\varepsilon k\rceil$, for a sufficiently small fixed
+$\varepsilon>0$. Then $L=V_j=\nu j+O_p(\varepsilon k+1)$ is bounded
+below by a positive multiple of $k$ and is at most $k/8$. Also
+\begin{equation}\label{drop}
+    Cp^L(M/N)^j\le p^{-\kappa k}
+\end{equation}
+for some $\kappa>0$, by $\gamma>0$.
+
+Typically, if two $j$-row prefixes agree modulo $p^k$ at $X$, their
+derivatives agree modulo $p^{\lfloor k/4\rfloor}$. Indeed, for each
+difference $Q$ condition on $X=X_1\bmod p^m$, $m=\lceil k/2\rceil$.
+Then $Q'(X)$ is fixed modulo $p^m$ and
+$Q(X_1+p^m z)\equiv Q(X_1)+p^mzQ'(X_1)\bmod p^k$. If the derivative
+test fails, at most a fraction $p^{-k/4+O(1)}$ of $z$ give zero.
+Take a union bound over at most $N^{2j}$ pairs. In particular all
+prefixes giving the same residue modulo $p^k$ belong to one class
+of \eqref{jets}, since $k-b\ge L$ and $\lfloor k/4\rfloor\ge L$.
+Each suffix target in \eqref{cut} therefore occurs at most $CM^j$
+times for each $y$.
+
+As $t=0$, there is a fixed $\xi>0$ such that typically at most
+$p^{\kappa h/4}$ targets violate $|g_h|<p^{-\xi h}$ at $X+pj$,
+simultaneously for the possible $h=k-L\ge7k/8$. All required
+typical bounds at comparable scales hold together by a union bound.
+The nonexceptional terms in \eqref{cut} contribute in absolute value
+at most $p^{-\xi h}f_L(X,y)$. The remaining ones contribute at most
+\[
+     p^{-\kappa k}p^{\kappa h/4}\max_z|g_h(X+pj,z)|
+\]
+by \eqref{drop}. Since $\lambda=0$, the upper bounds on $f_L$ and
+$\max|g_h|$ can be taken with arbitrarily small fixed positive
+exponents. Both contributions are exponentially small outside an
+exponentially small exceptional probability. Decreasing the exponent
+to cover both estimates proves Theorem~\ref{shell}.
+
+\sect{Fixed parameters and positivity}\label{fixed}
+
+\begin{prop}\label{univ}
+For $X\in p\Zp$ let $b_k(X)=\max_{1\le i\le k}\vp(X+pi)$.
+There is $\theta>0$ depending only on $p$ such that for every $k$
+and every $X$ with $b_k(X)<\infty$,
+\[
+   \log_p \max_y f_k(X,y)\ll_p k^{1-\theta}+b_k(X).
+\]
+\end{prop}
+\begin{proof}
+Let $R=\lfloor(\log_p k)/4\rfloor$ and take $k$ large. For
+$R\le n\le k$, let $j$ be maximal with $V_j\le n-R$ and put
+$h=n-V_j$. If $h\le2R$ and
+$\max_y|g_h(X+pj,y)|\le p^{-\delta h}$, \eqref{cut} gives
+\[
+ \max f_n(X,\cdot)\le \max f_{n-1}(X,\cdot)+
+ p^{-\delta R}\max f_{V_j}(X,\cdot)
+ \le(1+p^{-\delta R})\max f_{n-1}(X,\cdot).
+\]
+The maxima are nondecreasing since each parent density is the mean
+of its children.
+
+There are $O_p(R^2 k p^{-\delta R})$ failures with $h\le2R$.
+Indeed for each $h$ the parameter $X+pj$ runs over every class in
+$p\Zp\bmod p^h$ once per period of length $p^{h-1}\le\sqrt k$.
+Use \eqref{A} for the full periods and charge one extra period for the
+remainder. The total remainder is $O_p(R\sqrt{k})$, absorbed in the
+stated bound since $\delta<1$. Each pair $(j,h)$ specifies at most one level $n$.
+For $h>2R$ a given $j$ occurs at most
+$(\vp(X+p(j+1))-R)_+$ times, by maximality of the cut. Summing by
+powers of $p$ gives $O_p(kp^{-R}+b_k(X))$, since $j+1\le k$.
+On each exceptional level and the first $R$ levels bound the growth
+factor by $p$. Multiplying all bounds proves the result, for instance
+with $\theta=\delta/8$.
+\end{proof}
+
+For any fixed ordinary nonnegative integer $X$ in $p\Zp$,
+$b_k(X)=O_X(\log(2k))$. Thus balls of radius $p^{-k}$ have probability
+at most $p^{-k+o(k)}$ under the law of $T(X)$. The mass distribution
+principle gives Hausdorff dimension one for its support. Starting at
+$a!$, fix zero bits after the first term up to a position $J\ge1$
+with $X=a+J$ divisible by $p$. The sums in the closure include
+$a!(1+P_J(a)T(X))$ for every word, by truncation. Translation and
+nonzero scaling preserve dimension. This proves Theorem~\ref{dim}.
+
+\subsection*{An independent proof of positive Haar mass}
+
+We give a consequence of Proposition~\ref{univ} that recovers
+Branch's positivity theorem. Suppose $s(z)=s_0+p^D z$ with
+$s_0\in p\Zp$, $D\ge1$, and $y$ an isometric bijection of $\Zp$.
+For every draw of the rows, $y(z)-T(s(z))$ preserves distances
+because $T$ is 1-Lipschitz in its parameter. It induces a permutation
+on every finite quotient. In particular it has exactly one zero $z$.
+Write $\rho$ for the law of that zero. For every $z$,
+\begin{equation}\label{graph}
+ p^k\rho(z+p^k\Zp)=f_k(s(z),y(z)).
+\end{equation}
+This holds since a zero in the indicated ball is equivalent to
+the equation modulo $p^k$ at its center.
+
+Assume for now that $\rho$ gives zero mass to the countable set
+where $s(z)=-pi$ for some $i\ge1$. We claim that
+$b_k(s(z))=O_z(\log(2k))$ for $\rho$-almost every $z$.
+For a sufficiently large fixed $C_p$ take
+$m=\lceil C_p\log_p i\rceil$ and let $i$ tend to infinity.
+The event $\vp(s(z)+pi)\ge m$ specifies at most one class modulo
+$p^{m-D}$. On this class, the first
+$j=\lfloor(m-D)/(3\nu)\rfloor$ jumps have sum at most $m-D$.
+Indeed $j<i$ and their valuations equal those of
+$p(i-1),\ldots,p(i-j)$, since $1+\log_p i<m$. Counting multiples
+of successive powers gives sum at most $\nu j+1+\log_p i\le m-D$.
+
+At a fixed representative of that class, the probability of hitting
+the prescribed target modulo $p^{m-D}$ is at most $2^{-j}$.
+Reveal the rows successively. At row $r$ for $0\le r<j$, the digit
+at position $V_r<m-D$ must be met by that row, given all previous
+ones, since later terms vanish modulo $p^{V_r+1}$. Its chance is at
+most $1/2$ by the independent bit of weight one within the row.
+By \eqref{graph} the event has $\rho$-probability at most $2^{-j}$.
+This is summable for large enough $C_p$. Borel--Cantelli and the
+assumption about exact zeros of factors prove the claim.
+
+For sufficiently small fixed $\varepsilon>0$, the set of $z$ with
+$b_k(s(z))\le\varepsilon k$ where the bound on the increment in
+\eqref{A} fails at $s(z)$ is a union of classes modulo $p^k$.
+It has Haar measure $O_{p,D}(p^{-\delta k})$. On these classes
+Proposition~\ref{univ} and \eqref{graph} bound the cylinder density
+by $p^{\delta k/2}$ for large $k$. Thus $\rho$-almost surely
+\eqref{A}'s bound on the increment eventually holds at $s(z)$.
+Summability of the increments implies that the densities in
+\eqref{graph} are bounded in $k$ for $\rho$-almost every $z$.
+It follows that $\rho$ is absolutely continuous. Indeed restrict
+$\rho$ to points with supremum at most an integer $B$. Each cylinder
+meeting these points has mass at most $B$ times its Haar measure,
+which gives the same domination for the restriction on Borel sets.
+Take the increasing union over $B$.
+
+For the application put $H=1+P_{p-1}+P_p$. Modulo $p$ we have
+$P_{p-1}=X^{p-1}-1$ and $P_p=XP_{p-1}$ as polynomials, so
+$H(0)=0$ and $H'(0)=-1$ in the residue field. Let $\alpha\in p\Zp$
+be the Hensel root. At any negative integer $-m$ every word extending
+this prefix (with intervening bits zero) is nonzero. Its value is
+one for $m=1,2$ and one modulo $m-1$ for $m>2$. Take $J=2p$,
+$D=\vp(P_J(\alpha))$, $x=\alpha+p^Dz$, $s=x+J$ and
+$y=-H(x)/P_J(x)$. The finite $D$ strictly exceeds all individual
+valuations in this product, since it contains at least two nonunits.
+After division by $p^D$, the numerator is integral and affine of unit
+slope modulo $p$, and the denominator is integral and constant nonzero
+modulo $p$. Thus $y$ is an isometric bijection. In fact differences
+of the numerator preserve valuations while those of the denominator
+gain at least one. No excluded atom is possible, by the negative
+integer test. The resulting absolutely continuous probability, under
+$z\mapsto x$, is carried by $\K_p$. Hence $\beta_p>0$.
+
+\sect{The limit on the cancellation set}\label{accessible}
+
+By \eqref{A} and Borel--Cantelli, for almost every $s\in p\Zp$
+the functions $f_l(s,\cdot)$ converge uniformly to a continuous
+nonnegative function of integral one. To relate this to $Z_l$, fix
+a prefix
+\[
+  A_J(X)=1+\sum_{i=1}^{J-1}\epsilon_iP_i(X),
+   \quad J\ge1,\quad s=x+J\in p\Zp,\quad V=\vp(P_J(x))<\infty.
+\]
+At each $l\ge V$ its contribution to $Z_l(x)$ is zero unless
+$A_J(x)=0\bmod p^V$. When this condition holds, the contribution is
+\begin{equation}\label{shift}
+ 2^{-(J-1)}p^V f_{l-V}\big(s,-A_J(x)/P_J(x)\big).
+\end{equation}
+This follows by taking all remaining bits independently. Taking the
+first such shift into $p\Zp$ with $1\le J\le p$ and summing over
+the finitely many prefixes proves that $Z_l(x)$ converges to a
+finite $Z_\infty(x)$ almost everywhere. It is zero off $\K_p$.
+It remains to exclude loss of mass \emph{in the sense of support},
+namely a positive-measure part of $\K_p$ where the limit vanishes.
+
+Call $x$ accessible if for some prefix as in \eqref{shift} the target
+$y=-A_J(x)/P_J(x)$ is integral and
+\[
+      0<u\le f_l(x+J,y)\le C<\infty\qquad(l\ge0)
+\]
+for positive rational $u,C$. This is a Borel set contained in $\K_p$
+by compactness. At every such point where the limit exists,
+\eqref{shift} implies $Z_\infty(x)>0$. We prove accessibility almost
+everywhere on $\K_p$, using the local method of \cite{W}.
+
+For almost every $s\in p\Zp$ there is a ball of targets with common
+positive lower and finite upper bounds at all levels. Indeed the
+uniform limit is positive somewhere, hence bounded below on a
+neighborhood there. This covers all sufficiently late levels. Earlier
+levels must be positive at the chosen point by nesting of the supports,
+so shrink the ball. For $e=1$, and also for $e=2$ when $p=3$, choose
+a measurable set $S_e\subset ep+p^2\Zp$ of positive measure with a
+common target ball $a_e+p^{M_e}\Zp$ and common rational bounds. There
+are only countably many choices of such data. By differentiation of
+measure and Egorov's theorem take $S_e^*\subset S_e$ of positive
+measure on which the relative density of $S_e$ in $s+p^n\Zp$ tends
+uniformly to one.
+
+\subsection*{Returns with prescribed valuation}
+
+For any positive integer $d$ the transformation
+\[
+ (u,a)\longmapsto (u+1,\ a+1+\vp(u+1)\bmod d)
+\]
+on $\Zp\times\Z/d\Z$ with product uniform measure is ergodic.
+The undefined increment at $-1$ can be chosen arbitrarily there.
+It preserves measure by translation in both coordinates, first in
+the fiber and then in the base. To prove ergodicity, consider the
+Fourier components in the second coordinate of a bounded invariant
+function. The trivial component is constant by ergodicity of translation
+by one on $\Zp$, which follows from density of the integer translates.
+For a nontrivial character $\chi$, the corresponding component has
+constant modulus almost everywhere for the same reason. If nonzero,
+its ratio at $u+p^l$ and $u$ tends to one in measure by continuity
+of translation in $L^2$. Iterating the transformation $p^l$ times
+gives that ratio, up to inversion, as
+\[
+ \chi\big(p^l+\vp((p^l)!)+\vp(1+u_{\ge l})\big),
+ \qquad u_{\ge l}=\frac{u-(u\bmod p^l)}{p^l}.
+\]
+Among the factors $u+1,\ldots,u+p^l$ there is a unique multiple of
+$p^l$, namely $p^l(1+u_{\ge l})$, and the remaining valuations have
+the same counts as for $1,\ldots,p^l-1$. The last valuation in the
+display takes both zero and one with fixed positive probabilities,
+since $u_{\ge l}$ is Haar. The two character values differ, precluding
+convergence to one in measure. This proves ergodicity.
+
+It follows for almost every $x$ that for either allowed $e$, every
+$d\ge1$ and every $c\bmod d$ there are arbitrarily large $J$ with
+\begin{equation}\label{return}
+ x+J\in p^2\Zp,\quad x+J+ep\in S_e^*,\qquad
+       \vp(P_J(x))\equiv c\bmod d .
+\end{equation}
+Indeed take the first $J_0\in[0,p-1]$ with $x+J_0\in p\Zp$. Its
+product has valuation zero and, conditional on $J_0$, the quotient
+$(x+J_0)/p$ is Haar. Each further $p$ positions give the displayed
+transformation on the quotient and the cumulative valuation. The
+starting fiber has positive measure, as does the target, since
+$S_e^*\subset ep+p^2\Zp$. Apply the ergodic theorem and take a countable
+intersection. Also, almost surely $x$ is not a negative integer and
+$\max_{1\le i\le J}\vp(x+i)=O_x(\log(2J))$ by Borel--Cantelli.
+
+\subsection*{Zeros of arbitrary multiplicity}
+
+Take $x\in\K_p$ satisfying these almost sure conditions and a word
+$F=1+\sum_{i\ge1}\epsilon_iP_i$ vanishing there. It defines a convergent
+power series on $x+p\Zp$ in the coordinate $(X-x)/p$, with coefficients
+tending to zero. Indeed each factor $x+i+pZ$ with $p\mid x+i$ has all
+coefficients divisible by $p$, and the product contains arbitrarily
+many such factors. The expansion in $X-x$ has integral coefficients
+as well, since for each fixed degree the count of divisible factors
+drops by at most that degree.
+
+The multiplicity $d$ of this zero satisfies
+\[
+ 1\le d\le p-1\quad(p\ge5),\qquad 1\le d\le3\quad(p=3).
+\]
+To see this take $1\le j\le p$ with $x+j\equiv0\bmod p$, replacing
+$j=2$ by $p+2$ if necessary. At $-j$ the word has a nonzero integer
+value, equal to one for $j=1$ and one modulo $j-1$ otherwise. It has
+absolute value at most $\mathrm e(j-1)!$, from the sum of the falling
+factorials. This is below $3^4$ at $p=3$ and below $p^p$ for $p\ge5$,
+even at $j=p+2$. For the latter inequality check $p=5$ and note that
+$(n+1)^{n+1}/n^n>n+2$ for $n\ge5$. Thus $F$ is not identically zero
+on the ball. Since $p^d$ divides this integer, the claimed bounds follow.
+Write $w$ for the valuation of the leading coefficient in $X-x$, and
+put $e=1+\vp(d)$. The only case $e=2$ is $d=p=3$.
+
+Use \eqref{return} with $c=w\bmod d$. Put
+$\ell=\vp(P_J(x))=w+dn$, so $n\to\infty$ along these $J$ and
+$n\gg_p J$ for all sufficiently large chosen $J$. Write
+$y=x+J$ and $s=y+ep$. At $X=x+p^n(1+pz)$ retain the old word up to
+indices below $J$. Replace the next $ep$ bits by a mask $R$, then use
+fresh independent rows starting at index $J+ep$. We show that $R$
+may be chosen so that the target for these rows is an isometric
+bijection in $z$.
+
+Let $F_{<J}$ be the old prefix and $T_{\rm old}(y)$ the old normalized
+tail at index $J$. In the coordinate $X=x+p^n Z$, for every fixed
+precision $A$ and all sufficiently large chosen $J$, coefficientwise
+\begin{equation}\label{expand}
+ \frac{F_{<J}(X)}{p^\ell}\equiv C Z^d-U T_{\rm old}(y),\qquad
+ \frac{P_J(X)}{p^\ell}\equiv U \pmod {p^A},
+\end{equation}
+where $C$ is the leading coefficient divided by $p^w$ and
+$U=P_J(x)/p^\ell$ are units. Indeed the higher Taylor terms of $F$
+have valuation at least $(d+1)n$ before division. In the product, each
+factor after normalization by its value at $x$ changes by a polynomial
+divisible by $p^{n-O_x(\log J)}$. The old tail evaluated at $y+p^nZ$
+changes by a multiple of $p^n$. Subtracting that tail times the product
+proves the first congruence, including integrality of the quotient.
+
+As $y\in p^2\Zp$, each of the first $e$ row jumps has valuation one.
+In each row the $p$ normalized weights are units, so their subset sums
+cover the residue field. Adding a unit increases any nonempty proper
+set under union with its translate. Choosing the rows successively
+therefore covers all residues modulo $p^e$, and $\vp(P_{ep}(y))=e$.
+Choose $R$ so that
+\[
+     C+U(R(y)-T_{\rm old}(y))=0\bmod p^e.
+\]
+Put $Z=1+pz$. The polynomial $((1+pz)^d-1)/p^e$ is integral and
+linear of unit slope modulo $p$, both when $p\nmid d$ and when
+$d=p=3$. Taking $A=e+1$ in \eqref{expand}, we find that
+\[
+ A_0(z)=\frac{F_{<J}(X)+P_J(X)R(X+J)}{p^{\ell+e}},
+ \qquad B_0(z)=\frac{P_{J+ep}(X)}{p^{\ell+e}}
+\]
+are integral polynomials. The first is affine of unit slope modulo $p$,
+and the second constant nonzero modulo $p$, since
+$P_{ep}(X+J)\equiv P_{ep}(y)\bmod p^n$. Thus $-A_0/B_0$ is an
+isometric bijection as in Section~\ref{fixed}.
+
+A fraction $p^{-M_e}$ of $z$ has target in the prescribed ball.
+The parameter $X+J+ep=s+p^n(1+pz)$ lies in $S_e$ except for a fraction
+$o(1)$ of $z$, since $s\in S_e^*$ and this subball has relative size
+$1/p$ inside $s+p^n\Zp$. Their intersection gives a fixed positive
+fraction of accessible points in $x+p^n\Zp$ for arbitrarily large $n$.
+Thus $x$ cannot be a density point of the difference of $\K_p$ and
+the accessible set. This proves accessibility almost everywhere on
+$\K_p$, and hence
+\begin{equation}\label{positive}
+    \mu\{Z_\infty>0\}=\mu(\K_p)=\beta_p>0 .
+\end{equation}
+
+\sect{Sampling over intervals of integers}\label{sampling}
+
+Let $r=\lfloor(\log_p Y)/4\rfloor$, $k=\lfloor Y^\eta\rfloor$,
+$0<\eta<\delta/16$. For any fixed $1\le J\le p$, all but $o(Y)$
+starts $a\in I$ with $X=a+J\in p\Zp$ satisfy, for $0\le i\le k+1$,
+\begin{equation}\label{good}
+ \vp(X+pi+p)\le r,\qquad
+ \max_y |g_l(X+pi,y)|\le p^{-\delta l}\quad(r\le l\le2r).
+\end{equation}
+The failures are periodic modulo $p^{2r+1}$. Any union of residue
+classes of that modulus has relative count on $I$ at most its Haar
+measure times $1+p^{2r+1}/Y$. The first test fails with conditional
+Haar probability $p^{-r}$ on the coset. For the others sum
+\eqref{A} over $l$ and take a union bound over $i$. All ensuing
+estimates on intervals are uniform in their location.
+
+If \eqref{good} holds and $2r<l\le k$, use \eqref{cut} with $j$
+maximal such that $V_j\le l-r$. Then $r\le l-V_j\le2r$ and
+\[
+     |g_l(X,y)|\le p^{-\delta r}f_{V_j}(X,y).
+\]
+Consequently, writing $B_{2r}(X)=\max_{0\le m\le2r,y}f_m(X,y)$,
+we have
+\begin{equation}\label{telescope}
+ \sup_{2r\le l\le k,\,y}|f_l(X,y)-f_{2r}(X,y)|
+ \le B_{2r}(X)\big((1+p^{-\delta r})^k-1\big).
+\end{equation}
+Indeed the running maximum grows by at most the indicated factor
+$1+p^{-\delta r}$ at each step, and we sum the increment bounds.
+The bracket tends to zero. The $B_{2r}$ are tight on the sampled
+coset, since under Haar measure $\sup_{m,y} f_m$ is finite almost
+surely by \eqref{A} and the test up to $2r$ is periodic modulo
+$p^{2r}$. The same periodic comparison, using almost sure uniform
+convergence of $f_l$ under Haar measure, shows for every $\alpha>0$
+that
+\[
+ \lim_{R\to\infty}\limsup_{Y\to\infty}\sup_I
+ \PP_I\left(X\in p\Zp,\
+   \max_{R\le u,v\le 2r,\,y}|f_u(X,y)-f_v(X,y)|>\alpha\right)=0.
+\]
+Together with \eqref{telescope} this holds with upper endpoint $k$.
+
+For each $a$ take the first $1\le J\le p$ with $X=a+J\in p\Zp$.
+Only one factor in $P_J(a)$ is divisible by $p$. Excluding
+$V=\vp(P_J(a))>B$ costs $O_p(p^{-B}+1/Y)$ in relative count.
+For fixed $B$ and $R>B$ apply \eqref{shift} at levels $k$ and $R$.
+The same prefixes occur and the same targets are evaluated.
+The absolute difference is at most $p^B$ times the maximum difference
+of the row densities for levels from $R-B$ through $k$. Let first
+$Y$, then $R$, and then $B$ tend to infinity. We obtain
+\begin{equation}\label{approx}
+ \lim_{R\to\infty}\limsup_{Y\to\infty}\sup_I
+       \PP_I(|Z_k(a)-Z_R(a)|>\alpha)=0 \qquad(\alpha>0).
+\end{equation}
+
+At fixed $R$, $Z_R(a)$ has the Haar limiting law by periodicity.
+Thus $Z_k(a)$ converges in distribution to $Z_\infty$ by \eqref{approx}
+and almost sure convergence on $\Zp$, for instance by testing bounded
+Lipschitz functions. The open set $(0,\infty)$ gives a lower limit
+at least $\beta_p$ for the probability of a positive count, by
+\eqref{positive}. The upper limit is at most $\mu(K_R)$ for every
+fixed $R$ by nesting. This gives \eqref{m1}. It also shows that
+the probability of a discrepancy between the indicators at $R$ and
+$k$ tends to zero in the same double limit as in \eqref{approx}.
+This proves joint convergence of the pair. For any fixed finite list
+of distinct odd primes, the approximations hold simultaneously by a
+union bound, and the fixed-level limiting laws factor by the Chinese
+remainder theorem.
+
+Finally $N(a,k)\le pk$. The probability that any of the first $pk$
+factors has valuation exceeding $\lceil2\log_p Y\rceil$ is
+$O_p(k(Y^{-2}+Y^{-1}))=o(1)$. On the complementary event the count of
+multiples by powers gives $\vp(P_n(a))=n/(p-1)+O_p(\log Y)$ for all
+$n\le pk$, whence $N(a,k)=(p-1)k+O_p(\log Y)$. On positive counts
+$\log_p Z_k(a)=o(k)$ in probability. The upper tail follows from
+tightness, and the lower tail follows by comparing the probability
+of $Z_k(a)>0$ with that of $Z_k(a)>\alpha$ and then letting
+$\alpha\downarrow0$ in \eqref{positive}. Formula~\eqref{count} proves
+\eqref{m2}, completing Theorem~\ref{main}.
+
+\paragraph{Authorship and checks.}
+Juan Camilo Osorio-Oviedo directed the research. OpenAI Codex developed
+the mathematical argument, wrote the manuscript and prepared the
+computations. A separate AI reviewer checked the proof against the
+sources and tested the finite calculations. The finite checks in Lemma~\ref{jet} use exact arithmetic.
+The analytical argument is not formalized in Lean. No human
+mathematical review is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{B} J.~Branch,
+\href{https://github.com/oakplank/mathematics/blob/bfdb022fb08561b16a5567d5ee5c27f017890dfb/erdos/404/odd-prime-positive-measure.pdf}{Positive measure for factorial cancellation at every odd prime},
+preprint, November 2026.
+
+\bibitem{D} C.~Davis (curator) and OpenAI Codex,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/results/erdos-404-factorial-sums/tail-estimate.md}{Covering all residues in a typical factorial tail},
+in \emph{Erd\H{o}s and Graham's factorial-sum divisibility problem}.
+
+\bibitem{Du} N.~Durfee,
+\href{https://github.com/AstroCat93/erdos-404-research/blob/432021f5dd22008ad3982d08797e7d3fa1c62c26/note.md}{Erd\H{o}s Problem \#404 (sums of distinct factorials divisible by high prime powers)},
+research note, Section~12.
+
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=75}{\emph{Old and New Problems and Results in Combinatorial Number Theory}},
+Monographies de L'Enseignement Math\'ematique 28, Geneva, 1980.
+
+\bibitem{FC} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/404.lean}{Erd\H{o}s problem 404}, parts (i)--(iii), Lean statements.
+
+\bibitem{O} W.~O'Regan,
+\href{https://arxiv.org/abs/2603.29145v1}{Bourgain's projection theorem over normed division algebras},
+arXiv:2603.29145v1 (2026).
+
+\bibitem{S} J.~Shen,
+\href{https://arxiv.org/abs/2607.12251v1}{$p$-adic sum-product, projections, and Furstenberg sets},
+arXiv:2607.12251v1 (2026).
+
+\bibitem{W} E.~C.~Wang,
+\href{https://github.com/Ethan-prog-netizen/erdos-404-progress/tree/d716276dc35fe180972d999d157a046c77018c99/Q2}{Erd\H{o}s 404, Question 2, Project T},
+review edition, 30 December 2026. See in particular
+\texttt{Analysis/Three}, \texttt{Analysis/FiveAudit},
+\texttt{Lean/PowerBlocks.md} and \texttt{Lean/LocalDensity.md}.
+\end{thebibliography}
+\end{document}

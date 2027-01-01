@@ -48,7 +48,7 @@ subsums at odd primes\par}
 \vspace{10pt}
 {\large Juan Camilo Osorio-Oviedo\par}
 \vspace{3pt}
-{\small 30 December 2026 \quad$\cdot$\quad AI assistance disclosed at the end\par}
+{\small 30 December 2026 \quad$\cdot$\quad Revised 1 January 2027 \quad$\cdot$\quad AI disclosure below\par}
 \end{center}
 
 \begin{abstract}
@@ -310,7 +310,9 @@ preserves these residues, since $9\mid D'(X)$ and the divided
 quantities change by multiples of $9$. Thus there are 54 parameter
 classes to check. If $t\ge3$, the Taylor argument for \eqref{code},
 now at $-9$ with $D=P_9$, shows that equivalent words agree in
-$S(-9)\bmod729$. They also agree in $S'(-9)\bmod9$, since $9\mid D'(X)$.
+$S(-9)\bmod729$. With $c=Q(X)/D(X)$ the derivative of $Q-cD$
+vanishes modulo $9$ at $X$ and hence at $-9$. Since $D'(-9)=8!$
+is divisible by $9$, the words also agree in $S'(-9)\bmod9$.
 For these necessary tests the counts of classes are as follows.
 \begin{center}
 \begin{tabular}{lrrr}
@@ -437,10 +439,10 @@ on which
     |E_k(\xi_k,X)|\ge p^{tk-o(k)}.
 \end{equation}
 If $t>0$ use $\xi=1/n$ and the failure of typicality at exponent
-$t-1/n$ for each large $n$. There are arbitrarily large levels with
-failure probability above $p^{-k/n}$, for example. If $t=0$ in
-the first case use failure of the typical upper bound for $f_k$
-at exponent $\lambda-1/n$.
+$t-1/n$ for each large $n$. If $t=0$ in the first case use failure
+of the typical upper bound for $f_k$ at exponent $\lambda-1/n$.
+In either case, for every fixed $\delta_n>0$ there are arbitrarily
+large levels with failure probability above $p^{-\delta_n k}$.
 
 On a retained event of probability at least $p^{-o(k)}$ we can assume
 uniformly for $X'=X+pi$, $0\le i\le4k$, $0\le l\le k$ that
@@ -460,8 +462,12 @@ with some sufficiently small fixed threshold loss $\zeta_n l$.
 Use all $l\ge k/n$ and all the stated shifts. For each fixed $n$
 the total exceptional probability, including failure of the cap
 $\lceil k/n\rceil$, is exponentially small in $k$, by translation
-invariance and a union bound. Thus along \eqref{many} we can impose
-the first $n$ stages, with $n$ tending to infinity sufficiently slowly.
+invariance and a union bound. For the first $n$ stages together,
+write this upper bound as $O_n(p^{-b_n k})$ with $b_n>0$. Choose
+$\delta_n=\min(1/n,b_n/2)$ above, then choose $k$ large enough
+that removing the exceptional sets retains at least half the
+failure probability. This gives \eqref{many} with all the stated
+conditions along a sequence with $n$ tending to infinity.
 Use the last cap, taking $n\le\sqrt k$. At lengths comparable with
 $k$, any sublinear loss is eventually smaller than $\zeta_n l$
 for each fixed $n$. For $l=o(k)$ trivial bounds suffice. This proves
@@ -556,9 +562,10 @@ such pair successful on a subset $P'\subset P$ of size at least
 $p^{-o(k)}|P|$. On the entire plane modulo $p^h$ the pair of forms
 in \eqref{lin} has fibers of size $p^{o(k)}$. Subtract the two
 equations to solve for $T_0$ up to that multiplicity, then solve
-for $Z_0$. In particular
+for $Z_0$. The fiber bound applies on $P'$. Since the successful
+pair takes its two values in $A$, we obtain
 \[
-   |P|\le p^{o(k)}|A|^2\le p^{2th+o(k)}.
+   |P|\le p^{o(k)} |P'|\le p^{o(k)}|A|^2\le p^{2th+o(k)}.
 \]
 For $F=f$ this contradicts \eqref{Psize} since $t<1$. We have proved
 $\lambda=0$. Repeating the preceding argument for $F=g$ under the
@@ -860,13 +867,17 @@ $d\ge1$ and every $c\bmod d$ there are arbitrarily large $J$ with
  x+J\in p^2\Zp,\quad x+J+ep\in S_e^*,\qquad
        \vp(P_J(x))\equiv c\bmod d .
 \end{equation}
-Indeed take the first $J_0\in[0,p-1]$ with $x+J_0\in p\Zp$. Its
-product has valuation zero and, conditional on $J_0$, the quotient
-$(x+J_0)/p$ is Haar. Each further $p$ positions give the displayed
-transformation on the quotient and the cumulative valuation. The
-starting fiber has positive measure, as does the target, since
-$S_e^*\subset ep+p^2\Zp$. Apply the ergodic theorem and take a countable
-intersection. Also, almost surely $x$ is not a negative integer and
+Indeed take the first $J_0\in[0,p-1]$ with $x+J_0\in p\Zp$.
+The initial valuation $\vp(P_{J_0}(x))$ is zero if $J_0=0$ and is
+$\vp(x+J_0)$ otherwise. Conditional on $J_0$, the quotient
+$u=(x+J_0)/p$ is Haar. Each further $p$ positions act by the displayed
+transformation on the quotient and the cumulative valuation modulo $d$.
+The target has positive product measure since $S_e^*$ has positive
+measure and lies in $ep+p^2\Zp$. By the ergodic theorem, for almost
+every $u$ the required visits occur for every initial residue modulo
+$d$ simultaneously, as there are only finitely many. This includes
+the actual initial residue even when it depends on $u$. Take a
+countable intersection over the target parameters. Also, almost surely $x$ is not a negative integer and
 $\max_{1\le i\le J}\vp(x+i)=O_x(\log(2J))$ by Borel--Cantelli.
 
 \subsection*{Zeros of arbitrary multiplicity}

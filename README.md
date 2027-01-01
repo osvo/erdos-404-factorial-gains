@@ -21,3 +21,7 @@ Whether a single fixed positive integer can have infinite gain remains open. Ful
 ## Credit and review
 
 Juan Camilo Osorio-Oviedo directed this AI-assisted project. OpenAI Codex developed the argument, wrote the manuscript and prepared the computations, including the Lean files with an auxiliary AI agent. Separate AI reviewers checked the manuscript and the finite certificate. These are AI checks. No human mathematical review or certification of priority is claimed. The bibliography and the discussion of prior work are in the paper.
+
+## Revision of 1 January 2027
+
+The [public review](https://erdosproblemaday.com/submission/d84ee8) prompted a correction to the initial valuation in the return argument. The proof now treats every starting residue simultaneously. It also spells out the derivative test at minus nine, the order of choices in the exceptional-set argument and the passage from the successful subset to the full set in the fiber bound. All theorem statements, numerical checks and Lean sources are unchanged.
